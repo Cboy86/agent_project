@@ -29,6 +29,14 @@ The system is built using a multi-agent architecture, implemented as a state gra
 
 This architecture allows for a flexible and modular approach to handling diverse customer support scenarios, with built-in safety measures for sensitive operations.
 
+## Enhanced Design Highlights
+
+The system uses LangChain on top of LangGraph to design the collaboration workflow between the primary control Agent and domain-specific Agents. Function Calling is used to wrap business tools such as order lookup, knowledge base retrieval, booking modification, and order cancellation, allowing the agents to select and execute structured actions during the conversation.
+
+The target customer support knowledge base is designed around Hybrid Retrieval, combining Qdrant vector retrieval, BM25 keyword recall, and reranker-based reordering to improve recall quality for both semantic queries and precise business terminology queries. Sensitive tools are separated from safe tools and guarded by a human-in-the-loop confirmation flow before executing high-impact actions such as booking changes or cancellations.
+
+The enhanced workflow also introduces a Supervisor Validation node to check routing correctness, tool-call safety, and answer grounding before responses are finalized. WebSocket support can be used for real-time chat delivery, while LangSmith traces the execution path across Agent routing, tool usage, retrieval, and validation steps.
+
 ## Observability in the Project
 To ensure effective monitoring and debugging capabilities, the project integrates LangSmith for enhanced observability. LangSmith helps track the lifecycle of requests, including tool usage, agent responses, and errors, allowing developers to understand how the multi-agent system performs over time.
 ![LangSmith](./images/langsmith.gif)
